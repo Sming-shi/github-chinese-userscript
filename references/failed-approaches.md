@@ -40,7 +40,7 @@
 import winreg, json, os, shutil
 eid = 'kkmgadoiopmgnbejgfpgmfgkommooldp'  # 外部扩展的 ID
 winreg.DeleteKey(winreg.HKEY_CURRENT_USER, 'Software\\Microsoft\\Edge\\Extensions\\' + eid)
-base = r'C:\Users\45078\AppData\Local\Microsoft\Edge\User Data\Default'
+base = os.path.expandvars(r'%LOCALAPPDATA%\Microsoft\Edge\User Data\Default')
 for fn in ('Secure Preferences', 'Preferences'):
     p = os.path.join(base, fn)
     d = json.load(open(p, encoding='utf-8'))

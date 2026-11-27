@@ -20,7 +20,10 @@ Chromium MV3 和用户脚本相关的新安全机制：即使篡改猴已启用�
 
 ```python
 import json, os
-base = r'C:\Users\45078\AppData\Local\Microsoft\Edge\User Data\Default'
+# 注意：路径随系统与用户名变化，Windows 用 %LOCALAPPDATA%，
+# macOS 用 ~/Library/Application Support/Microsoft Edge/Default，
+# Chrome 把 "Microsoft Edge" 换成 "Google/Chrome"
+base = os.path.expandvars(r'%LOCALAPPDATA%\Microsoft\Edge\User Data\Default')
 d = json.load(open(os.path.join(base, 'Secure Preferences'), encoding='utf-8'))
 s = d.get('extensions', {}).get('settings', {})
 for k, v in s.items():
